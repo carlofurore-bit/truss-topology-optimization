@@ -1,36 +1,27 @@
-# Truss topology optimization
+# Structural Topology Optimization in MATLAB
 
-[Read the numerical report](REPORT.md) · [Finite-element assembly](buildStiffnessMatrix.m) · [Optimization solver](solveConlin.m)
+Three studies on distributing material to improve structural stiffness under a volume constraint, from discrete trusses to two-dimensional continua.
 
-![Optimal structures across material budgets](results/assignment1/optimized_structures.png)
+**[Read the complete technical report (PDF)](docs/topology-optimization-reports.pdf)**
 
-Run either assignment directly from this folder:
+| Study | Run in MATLAB | Preview |
+| --- | --- | --- |
+| Plane truss at four volume fractions | [run_assignment1.m](run_assignment1.m) | [Optimized structures](results/assignment1/optimized_structures.png) |
+| Motorcycle frame with two loading cases | [run_assignment2.m](run_assignment2.m) | [Compliance trade-off](results/assignment2/compliance_tradeoff.png) |
+| Continuum topology optimization | [run_assignment3.m](run_assignment3.m) | [Parameter study](results/assignment3/a3_study.png) · [Examples](results/assignment3/a3_exercises.png) · [Convergence](results/assignment3/a3_histories.png) |
 
-```matlab
-run_assignment1;
-run_assignment2;
-```
+![Continuum topology optimization examples](results/assignment3/a3_exercises.png)
 
-Each function performs the optimization and leaves its figures open in MATLAB. Nothing is exported or saved. Assignment 1 also displays the requested areas and stresses for elements 64, 77 and 82 in the Command Window.
+## Run the studies
 
-To keep the numerical results in your workspace:
+Open MATLAB in the repository root and run the desired assignment:
 
 ```matlab
 assignment1 = run_assignment1;
 assignment2 = run_assignment2;
+assignment3 = run_assignment3;
 ```
 
-Assignment 1 solves the four prescribed volume fractions. Assignment 2 solves the equal-weight motorcycle problem and the weight sweep, showing compliance, displacement and trade-off plots.
+The functions display plots and return computed results. The saved figures and tables are reference outputs and are not overwritten. Assignments 1 and 2 use the included geometry and the [CONLIN solver](solveConlin.m). Its default uses `fsolve` when available and `fzero` otherwise. Assignment 3 uses base MATLAB and normalized material units. It covers the half-MBB beam, cantilever, simultaneous and independent loads, and a prescribed circular void.
 
-The shared functions implement the course truss FEM, sensitivities and CONLIN dual update. The optimizer retains its convergence criterion and root-solver error checks. There is no separate validation or export workflow.
-
-By default the scalar dual equation uses `fsolve` if available, otherwise base-MATLAB `fzero`. To explicitly select the course template routine:
-
-```matlab
-options = struct('dualSolver','fsolve');
-assignment1 = run_assignment1(options);
-```
-
-This requires Optimization Toolbox. Geometry is read from `data/assignment1` and `data/assignment2`. Units are mm, N, mm^2, mm^3 and MPa; E = 210000 N/mm^2.
-
-Files already in `results` and the earlier report are historical outputs; neither assignment reads or updates them.
+The [continuum solver](solveTop99.m) adapts the method and element formulation in Ole Sigmund's [99-line educational MATLAB code](https://www.topopt.mek.dtu.dk/apps-and-software/a-99-line-topology-optimization-code-written-in-matlab). [Archived numerical summary for Assignments 1 and 2](REPORT.md).
