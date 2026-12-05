@@ -1,6 +1,8 @@
 # Structural Topology Optimization in MATLAB
 
-Three studies on distributing material to improve structural stiffness under a volume constraint.
+Three MATLAB studies on distributing material to improve structural stiffness under a volume constraint, plus a technical report on a hub carrier.
+
+**Project 4:** [Topology Optimisation of a Hub Carrier (PDF)](hub-carrier-topology-optimization.pdf) covers the finite element model, optimisation results, solid extraction, and static reanalysis.
 
 | Study | MATLAB entry point | Output |
 | --- | --- | --- |
